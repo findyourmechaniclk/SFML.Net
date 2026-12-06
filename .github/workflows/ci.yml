@@ -43,6 +43,14 @@ jobs:
         run: dotnet --info
         continue-on-error: true
 
+      - name: Cache NuGet packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: ${{ runner.os }}-nuget-${{ matrix.dotnet.version }}-${{ hashFiles('**/*.csproj', '**/*.packages.lock.json', '**/Directory.Packages.props') }}
+          restore-keys: |
+            ${{ runner.os }}-nuget-${{ matrix.dotnet.version }}-
+
       - name: Install SFML.Net Dependencies
         run: dotnet restore
       - name: Build SFML.Net
